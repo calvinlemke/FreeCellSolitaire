@@ -157,8 +157,9 @@ def utility(columns, foundations, free_cells):
     if terminal_test(columns, foundations, free_cells):
         return 1  # Win
     else:
-        return eval(columns, foundations, free_cells) / 100     # 100 is an estimate for a max eval score, to normalize the utility 
-                                                                # value between 0 and 1 this is definitely an over estimate
+        # 100 is an estimate for a max eval score, to normalize the utility 
+        # value between 0 and 1 this is definitely an over estimate
+        return eval(columns, foundations, free_cells) / 100 
 
 def terminal_test(columns, foundations, free_cells):
     """Return True if this is a final state for the game."""
@@ -187,7 +188,6 @@ def display(columns, foundations, free_cells):
     print("\nFoundations:", foundations)
     print("Free Cells:", free_cells)
 
-
 def testTerminalTest():
     """Test the terminal_test function."""
     # Create a winning state
@@ -212,7 +212,9 @@ def main():
     print("\nFoundations:", foundations)
     print("Free Cells:", free_cells)
 
-    compare_agents()
+    from FreeCellCompare import compare_agents
+
+    compare_agents((columns, foundations, free_cells))
 
 if __name__ == "__main__":
     main()
