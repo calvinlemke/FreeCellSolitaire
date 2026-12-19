@@ -214,7 +214,7 @@ def main():
 
     from FreeCellCompare import compare_agents
 
-    compare_agents((columns, foundations, free_cells))
+    compare_agents(deal_factory=initGameState)
 
 if __name__ == "__main__":
     main()
